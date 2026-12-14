@@ -1012,7 +1012,7 @@ void newRun()
   checkpoint=0;
   lapTime=0.;
   dead=0.;
-  spawnTimer=1.;
+  spawnTimer=3.;
   for(int i=0;i<12;i++)
     enemy[i].w=0.;
   for(int i=0;i<12;i++)
@@ -1024,7 +1024,7 @@ void newRun()
 }
 void hurtPlayer(float damage)
 {
-  light-=damage;
+  light-=damage*min(.6+.2*float(lap-1),1.);
   hurt=1.;
   shake=1.;
   hurtEvents++;
@@ -1239,10 +1239,10 @@ void update()
       for(int i=0;i<12;i++)
         q+=int(enemy[i].w>0.),brutes+=int(enemy[i].w>0.&&enemyKind[i]==3);
       spawnTimer-=DT;
-      if(q<min(3+2*lap,10)&&spawnTimer<=0.)
+      if(q<min(1+2*lap,10)&&spawnTimer<=0.)
         {
-          spawnTimer=max(2.5-.25*float(lap),.7);
-          vec3 s=trackPoint(drain+(rnd()<.25?
+          spawnTimer=max(4.-.5*float(lap),.7);
+          vec3 s=trackPoint(drain+(rnd()<.25*float(lap>1)?
             -10.-rnd()*8.:
             18.+rnd()*15.));
           float r=rnd();

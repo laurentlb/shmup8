@@ -1,4 +1,4 @@
-﻿# Drowned shooter (work in progress)
+# Drowned shooter (work in progress)
 
 A first-person shooter for Windows, aiming at 16 kB: a loop of stone halls,
 stairs and crypts lit by glowing spores, raymarched, in fog. Your light is your time: it
